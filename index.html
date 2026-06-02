@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Жүргізуші куәлігіне дайындалу - ПДД сұрақтары мен жүргіну ережелері. Өндіге интерактивтік емтихан.">
+    <title>Жүргізуші Куәлігіне Дайындық — ПДД Тест</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+    <!-- ===== HOME SCREEN ===== -->
+    <div id="homeScreen" class="screen active">
+        <header class="hero">
+            <div class="logo-section">
+                <div class="logo-icon">🚗</div>
+                <div class="logo-text">
+                    <h1 class="logo-title">Жүргізуші Куәлігіне</h1>
+                    <p class="logo-subtitle">Дайындық</p>
+                </div>
+            </div>
+            <div class="hero-badge">
+                <span class="badge-icon">🇰🇿</span>
+                <span class="badge-text">Қазақстан Республикасы</span>
+            </div>
+            <h2 class="hero-title">
+                <span class="title-line">Жол Қозғалысы</span>
+                <span class="title-line title-accent">Ережелері</span>
+            </h2>
+            <p class="hero-subtitle">Өндіге интерактивтік емтихан — нақты сұрақтарымен және сертификатымен!</p>
+            <section class="quick-start">
+                <h2 class="section-title">Қалай бастауға болады</h2>
+                <div class="quick-cards">
+                    <div class="quick-card">
+                        <div class="quick-icon">1</div>
+                        <h3>Режим таңдаңыз</h3>
+                        <p>Емтихан, жаттығу немесе марафон режимдерін таңдап, өз деңгейіңізге сай тапсырма алыңыз.</p>
+                    </div>
+                    <div class="quick-card">
+                        <div class="quick-icon">2</div>
+                        <h3>Сұрақтарға жауап беріңіз</h3>
+                        <p>Жауап таңдаңыз, әр сұрақтан кейін түсініктемені оқып, дұрыс жауаппен салыстырыңыз.</p>
+                    </div>
+                    <div class="quick-card">
+                        <div class="quick-icon">3</div>
+                        <h3>Нәтижені талдаңыз</h3>
+                        <p>Өткен нәтижелерді қарап, қателер бойынша қайталап, өз прогресіңізді бақылаңыз.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalQuestions">0</div>
+                    <div class="stat-label">Сұрақ</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Санат</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="bestScore">—</div>
+                    <div class="stat-label">Үздік нәтиже</div>
+                </div>
+            </div>
+        </header>
+        <!-- Mode Selection -->
+        <section class="mode-selection">
+            <h2 class="section-title">Режимді таңдаңыз</h2>
+            <div class="mode-cards">
+                <button class="mode-card" id="examMode" type="button" onclick="startExam()" aria-label="Емтихан режимі">
+                    <div class="mode-icon">📝</div>
+                    <h3>Емтихан режимі</h3>
+                    <p>40 сұрақ, 40 минут. Нақты емтихан шарттарында дайындалыңыз</p>
+                    <div class="mode-tag">40 сұрақ · 40 мин</div>
+                </button>
+                <button class="mode-card" id="practiceMode" type="button" onclick="showCategories()" aria-label="Жаттығу режимі">
+                    <div class="mode-icon">📚</div>
+                    <h3>Жаттығу режимі</h3>
+                    <p>Санат бойынша жаттығыңыз, уақыт шектеусіз</p>
+                    <div class="mode-tag">Санат таңдау</div>
+                </button>
+                <button class="mode-card" id="marathonMode" type="button" onclick="startMarathon()" aria-label="Марафон режимі">
+                    <div class="mode-icon">🏆</div>
+                    <h3>Марафон</h3>
+                    <p>Барлық сұрақтарды кезекпен шешіңіз</p>
+                    <div class="mode-tag">Барлық сұрақтар</div>
+                </button>
+            </div>
+        </section>
+        <!-- Categories -->
+        <section class="categories-section" id="categoriesSection" style="display:none;">
+            <h2 class="section-title">Санатты таңдаңыз</h2>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Filled by JS -->
+            </div>
+            <button class="btn-back" onclick="hideCategories()">← Артқа</button>
+        </section>
+        <!-- Recent Results -->
+        <section class="recent-results" id="recentResults" style="display:none;">
+            <h2 class="section-title">Соңғы нәтижелер</h2>
+            <div class="results-list" id="resultsList"></div>
+        </section>
+    </div>
+    <div id="feedbackScreen" class="screen">
+        <div class="feedback-container">
+            <button class="btn-back" onclick="goHome()">← Артқа</button>
+            <div class="feedback-card">
+                <h2 class="section-title">Пікір қалдыру</h2>
+                <p class="feedback-desc">Сайттың қай жерлері ыңғайлы, қай жерлерін жақсарту керек екенін осы жерде айтып жіберіңіз.</p>
+                <form id="feedbackForm" onsubmit="submitFeedback(event)">
+                    <label for="feedbackName">Атыңыз (міндетті емес)</label>
+                    <input type="text" id="feedbackName" name="name" placeholder="Аты-жөніңіз" />
+                    <label for="feedbackEmail">Email (міндетті емес)</label>
+                    <input type="email" id="feedbackEmail" name="email" placeholder="example@mail.kz" />
+                    <label for="feedbackMessage">Пікіріңіз</label>
+                    <textarea id="feedbackMessage" name="message" rows="6" placeholder="Сайт туралы не ойлайсыз?"></textarea>
+                    <button class="btn-primary" type="submit">Жіберу</button>
+                    <p class="feedback-note">Пікіріңіз бізге сайтты жақсартуға көмектеседі.</p>
+                </form>
+                <div class="feedback-success" id="feedbackSuccess" style="display:none;">
+                    <p>Рахмет! Пікіріңіз қабылданды.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ===== QUIZ SCREEN ===== -->
+    <div id="quizScreen" class="screen">
+        <div class="quiz-header">
+            <div class="quiz-top-bar">
+                <button class="btn-quit" onclick="quitQuiz()">✕ Шығу</button>
+                <div class="quiz-timer" id="quizTimer" style="display:none;">
+                    <span class="timer-icon">⏱</span>
+                    <span class="timer-text" id="timerText">40:00</span>
+                </div>
+                <div class="quiz-counter">
+                    <span id="currentQ">1</span> / <span id="totalQ">40</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+        </div>
+        <div class="quiz-body">
+            <div class="question-card" id="questionCard">
+                <div class="question-category-badge" id="questionCategoryBadge"></div>
+                <h2 class="question-text" id="questionText"></h2>
+                <div class="question-image-container" id="questionImageContainer" style="display:none;">
+                    <img id="questionImage" src="" alt="Сурет">
+                </div>
+            </div>
+            <div class="answers-grid" id="answersGrid">
+                <!-- Filled by JS -->
+            </div>
+            <div class="quiz-actions" id="quizActions" style="display:none;">
+                <div class="explanation-box" id="explanationBox">
+                    <div class="explanation-icon" id="explanationIcon"></div>
+                    <p class="explanation-text" id="explanationText"></p>
+                </div>
+                <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+                    Келесі сұрақ →
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== RESULTS SCREEN ===== -->
+    <div id="resultsScreen" class="screen">
+        <div class="results-container">
+            <div class="results-header">
+                <div class="results-emoji" id="resultsEmoji">🎉</div>
+                <h1 class="results-title" id="resultsTitle">Тамаша нәтиже!</h1>
+                <p class="results-subtitle" id="resultsSubtitle">Сіз емтиханнан сәтті өттіңіз</p>
+            </div>
+            <div class="score-circle-container">
+                <div class="score-circle">
+                    <svg viewBox="0 0 200 200" class="score-svg">
+                        <circle cx="100" cy="100" r="85" class="score-bg-circle"/>
+                        <circle cx="100" cy="100" r="85" class="score-fill-circle" id="scoreCircle"/>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-percent" id="scorePercent">0</span>
+                        <span class="score-symbol">%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="results-stats">
+                <div class="result-stat correct">
+                    <div class="result-stat-icon">✓</div>
+                    <div class="result-stat-info">
+                        <span class="result-stat-number" id="correctCount">0</span>
+                        <span class="result-stat-label">Дұрыс</span>
+                    </div>
+                </div>
+                <div class="result-stat wrong">
+                    <div class="result-stat-icon">✗</div>
+                    <div class="result-stat-info">
+                        <span class="result-stat-number" id="wrongCount">0</span>
+                        <span class="result-stat-label">Қате</span>
+                    </div>
+                </div>
+                <div class="result-stat time">
+                    <div class="result-stat-icon">⏱</div>
+                    <div class="result-stat-info">
+                        <span class="result-stat-number" id="timeSpent">0:00</span>
+                        <span class="result-stat-label">Уақыт</span>
+                    </div>
+                </div>
+            </div>
+            <div class="results-breakdown" id="resultsBreakdown">
+                <h3>Санаттар бойынша нәтиже</h3>
+                <div class="breakdown-list" id="breakdownList"></div>
+            </div>
+            <!-- Review wrong answers -->
+            <div class="wrong-answers-review" id="wrongAnswersReview" style="display:none;">
+                <h3>Қате жауаптарды қарау</h3>
+                <div class="wrong-answers-list" id="wrongAnswersList"></div>
+            </div>
+            <div class="results-actions" id="resultsActions">
+                <button class="btn-primary" onclick="retryQuiz()">🔄 Қайта тапсыру</button>
+                <button class="btn-secondary" onclick="showReview()">📋 Қателерді қарау</button>
+                <button class="btn-secondary" id="certificateBtn" onclick="showCertificate()" style="display:none;">🎖️ Сертификат</button>
+                <button class="btn-secondary" onclick="goHome()">🏠 Басты бет</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===== CERTIFICATE SCREEN ===== -->
+    <div id="certificateScreen" class="screen">
+        <div class="certificate-container">
+            <button class="btn-back" onclick="goHome()">← Артқа</button>
+            <div class="certificate-card" id="certificateCard">
+                <div class="certificate-header">
+                    <div class="certificate-badge">🇰🇿</div>
+                    <h2 class="certificate-title">ПДД СЕРТИФИКАТЫ</h2>
+                </div>
+                <div class="certificate-content">
+                    <p class="certificate-text">Бұл сертификат растайтын-ды:</p>
+                    <p class="certificate-name" id="certificateName">Сәттілік қолы</p>
+                    <p class="certificate-achievement" id="certificateAchievement"></p>
+                    <div class="certificate-stats">
+                        <div class="cert-stat">
+                            <span class="cert-stat-label">Ұпай:</span>
+                            <span class="cert-stat-value" id="certScore">—</span>
+                        </div>
+                        <div class="cert-stat">
+                            <span class="cert-stat-label">Дата:</span>
+                            <span class="cert-stat-value" id="certDate">—</span>
+                        </div>
+                        <div class="cert-stat">
+                            <span class="cert-stat-label">Режим:</span>
+                            <span class="cert-stat-value" id="certMode">—</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="certificate-footer">
+                    <p class="certificate-note">Сертификат ПДД Қазақстан сайтынан берілді</p>
+                    <p class="certificate-disclaimer">Ескерте: Бұл сертификат ресми құқық емес. Ресми емтихан өту үшін ресми орталықта тапсырыңыз.</p>
+                </div>
+            </div>
+            <div class="certificate-actions">
+                <button class="btn-primary" onclick="downloadPDF()">📥 PDF көшіру</button>
+                <button class="btn-secondary" onclick="shareCertificate()">📤 Бөлісу</button>
+                <button class="btn-secondary" onclick="goHome()">🏠 Басты бет</button>
+            </div>
+        </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-info">
+                <p class="footer-brand">ПДД Қазақстан</p>
+                <p>Бұл сайт жүргізуші куәлігіне дайындалуға арналған. Сұрақтар Қазақстанның ресми ПДД талаптарына негізделген.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#homeScreen">Басты бет</a>
+                <a href="#categoriesSection">Санаттар</a>
+                <a href="#recentResults">Нәтижелер</a>
+                <a href="#" onclick="showFeedback(); return false;">Пікір</a>
+                <a href="mailto:help@pdd.kz">Кері байланыс</a>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 ПДД Қазақстан. Барлық құқық қорғалған.</div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
